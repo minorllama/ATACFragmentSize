@@ -101,10 +101,14 @@ package Main {
       evalAvgFragSize()
     }
     def toArray(): Unit = {
-      println((nReads, nReadsAccepted))
-      println(recordHeader())
+      inline def toTarget(e:String):Unit = {
+        println(e)
+      } 
+
+      System.err.println((nReads, nReadsAccepted))
+      toTarget(recordHeader())
       for (i <- signal.indices) {
-        println(record(i))
+        toTarget(record(i))
       }
     }
   }
@@ -117,8 +121,8 @@ package Main {
           |""".stripMargin
       val cfg = Top.Config(args)
       if (cfg.has("-h") || args.length == 0) {
-        println(help)
-        println(Top.Metadata.compileTime(cfg.getClass))
+        System.err.println(help)
+        System.err.println(Top.Metadata.compileTime(cfg.getClass))
       } else {
         val cutOffs = cfg("-cutoffs").split(';').map(_.toInt)
         val bamfile = cfg("-bam")
